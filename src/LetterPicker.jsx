@@ -70,9 +70,15 @@ function LetterPicker({ letters, onSubmit, inputRef }) {
   }
 
   const shuffleLetters = () => {
-    setValidLetters(
-      [validLetters[0]].concat(pickRandom(validLetters.slice(1), { count: 6 }))
-    )
+    const outerLetters = validLetters.slice(1)
+    let shuffled = pickRandom(outerLetters, { count: 6 })
+    for (let attempt = 0; attempt < 100; attempt++) {
+      if (shuffled.every((char, index) => char !== outerLetters[index])) {
+        break
+      }
+      shuffled = pickRandom(outerLetters, { count: 6 })
+    }
+    setValidLetters([validLetters[0]].concat(shuffled))
     inputRef.current.focus()
   }
 
