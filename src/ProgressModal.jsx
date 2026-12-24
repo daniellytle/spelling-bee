@@ -18,7 +18,7 @@ function ProgressModal({ foundWords, validWords, inputRef }) {
         <button
           type="button"
           onClick={openModal}
-          className="text-gray-300 hover:text-gray-500"
+          className="text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
           onFocus={() => inputRef.current.focus()}
         >
           Reveal Answers
@@ -55,14 +55,14 @@ function ProgressModal({ foundWords, validWords, inputRef }) {
                 leaveFrom="opacity-100 scale-100"
                 leaveTo="opacity-0 scale-95"
               >
-                <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-2xl bg-white p-6 text-left align-middle shadow-xl transition-all">
+                <Dialog.Panel className="w-full max-w-md transform overflow-hidden rounded-2xl bg-white dark:bg-[#242424] p-6 text-left align-middle text-gray-800 dark:text-gray-200 shadow-xl transition-all">
                   <Dialog.Title
                     as="h3"
-                    className="text-xl font-bold leading-6 text-gray-900 mb-2"
+                    className="text-xl font-bold leading-6 text-gray-900 dark:text-gray-100 mb-2"
                   >
                     Word List
                   </Dialog.Title>
-                  <div className="mt-4 grid grid-cols-4 gap-1 text-gray-700 capitalize">
+                  <div className="mt-4 grid grid-cols-4 gap-1 text-gray-700 dark:text-gray-300 capitalize">
                     {Array.from(validWords).map((word) => {
                       return (
                         <p key={word}>

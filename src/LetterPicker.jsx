@@ -5,7 +5,7 @@ import pickRandom from "pick-random"
 const LetterHexagon = ({ char, yellow, onSelect }) => {
   return (
     <div
-      className={`w-24 h-24 hexagon ${yellow ? "bg-yellow-300" : "bg-gray-200"}`}
+      className={`w-24 h-24 hexagon ${yellow ? "bg-yellow-300 text-gray-800" : "bg-gray-200 dark:bg-[#333333]"}`}
       onClick={onSelect}
     >
       <div className="mt-8" style={{ animation: "fadeIn 300ms ease" }}>{char}</div>
@@ -122,7 +122,7 @@ function LetterPicker({ letters, onSubmit, inputRef }) {
               key={index}
               className={classNames("uppercase", {
                 "text-yellow-300": specialChar,
-                "text-gray-200": notValidChar,
+                "text-gray-200 dark:text-gray-600": notValidChar,
               })}
             >
               {char}
@@ -138,7 +138,7 @@ function LetterPicker({ letters, onSubmit, inputRef }) {
         {inputString !== "" ? (
           chars
         ) : (
-          <span className="font-light text-gray-500 relative">
+          <span className="font-light text-gray-500 dark:text-gray-400 relative">
             <BlinkingCursor />
             Type or click
           </span>
@@ -148,11 +148,11 @@ function LetterPicker({ letters, onSubmit, inputRef }) {
   }
 
   return (
-    <div className="my-4 text-center text-gray-800">
+    <div className="my-4 text-center text-gray-800 dark:text-gray-200">
       <div className="relative">
         <div className="w-full -top-8 absolute flex align-center justify-center z-20">
           {happyBannerText && <div className="font-bold text-xl p-4" style={{animation: 'dropIn 1s ease'}}>Nice! <span className="text-yellow-400">+{happyBannerText}</span></div>}
-          {sadBannerText && <div className="bg-gray-900 text-white font-normal text-l px-2 py-1 rounded" style={{animation: 'dropIn 1s ease'}}>{sadBannerText}</div>}
+          {sadBannerText && <div className="bg-gray-900 dark:bg-[#333333] text-white font-normal text-l px-2 py-1 rounded" style={{animation: 'dropIn 1s ease'}}>{sadBannerText}</div>}
         </div>
       </div>
       <input
@@ -166,7 +166,7 @@ function LetterPicker({ letters, onSubmit, inputRef }) {
         pattern="^[a-z]+$"
       />
       <ColorInput wiggling={inputWiggling} validLetters={validLetters} inputString={inputString} />
-      <div className="text-3xl uppercase font-bold text-gray-800 mb-8">
+      <div className="text-3xl uppercase font-bold text-gray-800 dark:text-gray-200 mb-8">
         <div className="flex justify-center -mb-4">
           <LetterHexagon key={`1-${validLetters[3]}`} char={validLetters[3]} onSelect={() => enterChar(validLetters[3])} />
           <LetterHexagon key={`2-${validLetters[1]}`} char={validLetters[1]} onSelect={() => enterChar(validLetters[1])} />
@@ -183,13 +183,13 @@ function LetterPicker({ letters, onSubmit, inputRef }) {
       </div>
       <div className="flex justify-center">
         <button
-          className="border-gray-200 border hover:bg-yellow-300 hover:border-yellow-300 text-gray-800 py-2 px-4 rounded-full mx-2"
+          className="border-gray-200 dark:border-[#3a3a3a] border hover:bg-yellow-300 hover:border-yellow-300 text-gray-800 dark:text-gray-200 hover:text-gray-800 dark:hover:text-gray-800 py-2 px-4 rounded-full mx-2"
           onClick={deleteOneChar}
         >
           Delete
         </button>
         <button
-          className="border-gray-200 border hover:bg-yellow-300 hover:border-yellow-300 text-gray-800 py-2 px-4 rounded-full mx-2"
+          className="border-gray-200 dark:border-[#3a3a3a] border hover:bg-yellow-300 hover:border-yellow-300 text-gray-800 dark:text-gray-200 hover:text-gray-800 dark:hover:text-gray-800 py-2 px-4 rounded-full mx-2"
           onClick={shuffleLetters}
         >
           <svg
@@ -208,7 +208,7 @@ function LetterPicker({ letters, onSubmit, inputRef }) {
           </svg>
         </button>
         <button
-          className="border-gray-200 border hover:bg-yellow-300 hover:border-yellow-300 text-gray-800 py-2 px-4 rounded-full mx-2"
+          className="border-gray-200 dark:border-[#3a3a3a] border hover:bg-yellow-300 hover:border-yellow-300 text-gray-800 dark:text-gray-200 hover:text-gray-800 dark:hover:text-gray-800 py-2 px-4 rounded-full mx-2"
           onClick={() => submit(inputString)}
         >
           Enter

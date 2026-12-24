@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react"
+import { useState, useEffect } from "react"
 import { useCookieState } from "use-cookie-state"
 import { format } from "date-fns";
 
@@ -7,11 +7,9 @@ import ScoreSheet from "./ScoreSheet.jsx"
 import HelpModal from "./HelpModal.jsx"
 import { getMaximumScore, getRankingTitle, getWordScore } from "./ScoreUtils.js";
 
-function GameController({ letters, validWords }) {
+function GameController({ letters, validWords, inputRef }) {
   const [score, setScore] = useState(0)
   
-  const inputRef = useRef([null])
-
   const todayString = format(new Date(), "yyyy-MM-dd")
   const maximumScore = getMaximumScore(Array.from(validWords))
   const [previousRankTitle, setPreviousRankTitle] = useCookieState("previousRankTitle", "")

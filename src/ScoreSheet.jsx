@@ -22,7 +22,7 @@ function ScoreSheet({ maximumScore, foundWords, score, validWords, inputRef }) {
           ))}
         </div>
         <div
-          className="w-full bg-gray-100 border-t-1 border-gray-300 mt-2"
+          className="w-full bg-gray-100 dark:bg-[#333333] border-t-1 border-gray-300 dark:border-[#3a3a3a] mt-2"
           style={{ height: 1 }}
         ></div>
         <ProgressModal
@@ -35,7 +35,7 @@ function ScoreSheet({ maximumScore, foundWords, score, validWords, inputRef }) {
   }
 
   return (
-    <div className="w-full rounded border border-solid border-grey-800 md:p-5 p-2 text-gray-800">
+    <div className="w-full rounded border border-solid border-grey-800 dark:border-[#3a3a3a] md:p-5 p-2 text-gray-800 dark:text-gray-200">
       <div
         className="mb-2 flex justify-between align-middle"
         onClick={() => setMobileExpanderVisible((value) => !value)}
@@ -47,7 +47,7 @@ function ScoreSheet({ maximumScore, foundWords, score, validWords, inputRef }) {
           {getPointsToNextRank(score, maximumScore)} points to <span className="font-bold">{getNextRank(score, maximumScore)}</span>
         </div>
         <div
-          className={classNames("inline md:hidden text-gray-800", {
+          className={classNames("inline md:hidden text-gray-800 dark:text-gray-200", {
             "rotate-180": mobileExpanderVisible,
           })}
         >
@@ -70,14 +70,14 @@ function ScoreSheet({ maximumScore, foundWords, score, validWords, inputRef }) {
       <div className="font-medium text-sm w-full flex justify-between relative text-center">
         {[1,2,3,4,5,6,7,8,9].map((rank, index) => {
           if (ranking === rank) {
-            return <div key={index} className="h-8 w-8 rounded-full bg-yellow-300 z-10 pt-1.5">{score}</div>
+            return <div key={index} className="h-8 w-8 rounded-full bg-yellow-300 text-gray-800 z-10 pt-1.5">{score}</div>
           } else if (ranking > rank) {
             return <div key={index} className="h-4 w-4 mt-2 rounded-full bg-yellow-300 z-10"></div>
           } else {
-            return <div key={index} className="h-4 w-4 mt-2 rounded-full bg-gray-200 z-10"></div>
+            return <div key={index} className="h-4 w-4 mt-2 rounded-full bg-gray-200 dark:bg-[#333333] z-10"></div>
           }
         })}
-        <div className="bg-gray-200 rounded-full h-1 w-full absolute top-3.5 z-0">
+        <div className="bg-gray-200 dark:bg-[#333333] rounded-full h-1 w-full absolute top-3.5 z-0">
           <div
             className="bg-yellow-300 h-1 rounded-full"
             style={{ width: `${(ranking  / 9) * 100}%` }}
